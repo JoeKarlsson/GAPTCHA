@@ -288,7 +288,9 @@ button:active { scale: 0.97; }
 .win .section-heading { margin: 0; font-size: clamp(5rem, 13vw, 12rem); line-height: 0.85; }
 .win .button-primary { background: var(--color-green); border-color: var(--color-green); color: var(--color-ink); }
 .win button:not(.button-primary) { background: none; border-color: var(--color-paper); color: var(--color-paper); }
-.win button:hover { background: var(--color-paper); border-color: var(--color-paper); color: var(--color-ink); }
+@media (hover: hover) {
+  .win button:hover { background: var(--color-paper); border-color: var(--color-paper); color: var(--color-ink); }
+}
 .win button:focus-visible, .win a:focus-visible { outline-color: var(--color-green); }
 #win-status { font-weight: 700; font-size: 1.25rem; margin: var(--space-3) 0 0; }
 #win-status:empty { display: none; }

@@ -59,9 +59,9 @@ Square everywhere: `border-radius: 0` on buttons, no radii elsewhere. Borders: t
 | --- | --- | --- | --- | --- | --- |
 | Default `.button`, `button` | White, 2px black border, black text | Green fill and border, black text | `scale: 0.97` | 3px `#0b6e28` outline, 3px offset | Not styled |
 | `.button-primary` | Black fill, white text | Green fill and border, black text | `scale: 0.97` | Same | Not styled |
-| Primary on the black band (`.win`) | Green fill, black text | White fill, black text | `scale: 0.97` | Outline `#10a63c` | Not styled |
+| Primary on the black band (`.win`) | Green fill, black text | White fill, black text (hover devices only) | `scale: 0.97` | Outline `#10a63c` | Not styled |
 | Secondary on the black band | Transparent, white border and text | White fill, black text | `scale: 0.97` | Outline `#10a63c` | Not styled |
-| Triangle `.hero-play` | Black triangle, white label | Green triangle, black label | `#0b6e28` triangle | Green triangle, black label (no outline ring) | n/a |
+| Triangle `.hero-play` | Black triangle, white label | Green triangle, black label | `#0b6e28` triangle | Green triangle, black label, and the 3px `#0b6e28` outline around the whole square | n/a |
 
 **Links**: black, underlined, offset 0.2em; focus 3px `#0b6e28` outline. Nav links get 12px vertical padding for a 44px target. Share links are min 44x44px. No hover style beyond the browser default. On the camera page, links are `#10a63c` on `#111`.
 
@@ -102,7 +102,5 @@ Square everywhere: `border-radius: 0` on buttons, no radii elsewhere. Borders: t
 
 - Disabled buttons are not styled.
 - Link hover is not styled (browser default underline only).
-- The triangle button shows no outline ring on keyboard focus; it relies on the green fill change.
-- `.win button:hover` is not inside `@media (hover: hover)`, so on touch devices the white hover fill can stick after a tap, unlike the other buttons.
 - Leaflet's own controls (zoom, attribution) use Leaflet's default look, not restyled.
 - The 404 and about pages share `.page-head` and `.prose`; they are not covered beyond that.
