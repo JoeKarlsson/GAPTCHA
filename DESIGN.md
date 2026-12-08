@@ -43,9 +43,23 @@ Both fonts are self-hosted, trimmed variable woff2 in `public/fonts/` (Anybody w
 - Content column: `.container` max 1280px, side gutter `clamp(16px, 4vw, 48px)`.
 - Marker frame (`.hero`, `.page-head`): border `clamp(18px, 3.2vw, 44px)` black, padding `clamp(16px, 4vw, 48px)`, margin centers it on the 1280px column, so at 2560px the frame stays 1280px wide with white either side. Hero height `min(100svh - 2rem, 900px)`.
 - Spacing scale: 0.5, 1, 1.5, 2, 4rem (`--space-1` to `--space-5`); sections 4rem apart, 6rem at 750px+.
-- Breakpoints: 550px (demo map beside text), 699/700px (phone layout), 750px (wider sections, two-column win band), 1000px (smaller feed rows), and landscape phones `max-height: 500px` (title sized by height).
-- Phone: hero becomes one column (title, nav as a wrapping row, lede, then the triangle at `min(72vw, 320px)`), frame margin drops to 0.5rem, the three step photos all go behind their words, one per corner, and their captions become screen-reader only.
 - Embedded demo (`?embed` or framed): only `#demo` shows, filling the frame at `100dvh` without growing; the feed fades out at the bottom.
+
+## Responsive behavior
+
+All widths are plain `@media` queries in `public/css/styles.css`; there are no container queries or JS width checks. Display type scales fluidly with `clamp()` between breakpoints (see Typography).
+
+- **Breakpoints**
+  - `max-width: 699px` (lines 136, 214, 262, 390), the phone layout: the hero turns into one column (title, nav as a wrapping row, lede, then the triangle at `min(72vw, 320px)`), the frame margin drops to 0.5rem, the three step photos go to 40vw and all sit behind their words one per corner, their captions become screen-reader only, and the about/404 header stacks its nav under the home link.
+  - `min-width: 550px` (lines 351, 377): the embedded demo puts the map beside the text (map 480px tall instead of 320px).
+  - `min-width: 750px` (lines 44, 287, 320): sections 6rem apart instead of 4rem, the "Did I win?" band goes two columns, the scan map grows from 340px to 460px.
+  - `min-width: 1000px` (line 313): hunter feed rows get smaller (`clamp(3rem, 4.4vw, 4.25rem)`) and drop from 3 lines to 2.
+  - `(orientation: landscape) and (max-height: 500px)` (line 222): phones on their side size the title by height (22svh) and the triangle to `min(34vw, 55svh)` so the button stays on the first screen.
+  - Step photos load `sizes="(max-width: 699px) 40vw, clamp(150px, 28vw, 400px)"` from 500/800/1000w sources (`public/index.html`).
+- **Phone (390 px) and 320 px**: home, about and the camera page all fit with no sideways scroll at 320, 390 and 1440 px (checked headless, 2026-12-08). The hero grid uses `minmax(0, 1fr)` so a wide fallback font can't push the nav and triangle off screen.
+- **Wide (2560 px)**: content stays on the 1280px `.container`; the marker frame centers on the same column with a `calc((100% - 1280px) / 2)` margin, so white paper fills both sides. The black "Did I win?" band runs full width behind its 1280px column.
+- **Touch**: buttons and share links have `min-height: 44px` (share links also `min-width: 44px`); hero nav links get 12px block padding and measure 44px+ tall. Hover colors only apply under `(hover: hover)` (lines 114, 202, 291), so a tap never leaves a stuck green fill. Inline text links in paragraphs are smaller, as body text.
+- **Camera page** (`public/play.html`, `public/css/play.css`): the A-Frame/AR.js scene is pinned `position: fixed; inset: 0` with `overflow: hidden` on `html`, `body` and `main`, so AR.js's oversized camera canvas crops instead of scrolling; `body` is forced to `width: 100%` because AR.js writes the camera size onto it. The near-black panel is fixed to the bottom with `env(safe-area-inset-*)` padding and a 40rem text column. The viewport meta adds `minimum-scale=1`.
 
 ## Shapes and depth
 
@@ -104,3 +118,4 @@ Square everywhere: `border-radius: 0` on buttons, no radii elsewhere. Borders: t
 - Link hover is not styled (browser default underline only).
 - Leaflet's own controls (zoom, attribution) use Leaflet's default look, not restyled.
 - The 404 and about pages share `.page-head` and `.prose`; they are not covered beyond that.
+- On the camera page A-Frame still injects its 58x34px fullscreen ("Enter VR") button at the bottom right despite `vr-mode-ui="enabled: false"`; the bottom panel covers it, so it can't be seen or tapped.
