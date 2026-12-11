@@ -49,7 +49,7 @@ for (const path of ['/', '/about.html', '/404.html']) {
     await page.goto(path);
     await page.waitForLoadState('networkidle');
     const results = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa', 'best-practice'])
       .exclude('.leaflet-container')
       .analyze();
     expect(results.violations).toEqual([]);
@@ -69,7 +69,7 @@ test('play page status panel has no axe violations', async ({ page, context }) =
   await findMarker(page);
   await expect(page.locator('#status')).toContainText('checkpoint is to the');
   const results = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa', 'best-practice'])
     .include('.panel')
     .analyze();
   expect(results.violations).toEqual([]);
@@ -253,7 +253,9 @@ test('?embed plays a demo hunt and never asks for location or the camera', async
   const errors = watchForErrors(page);
   await page.goto('/?embed&simulate=fast');
   await expect(page.locator('#demo')).toBeVisible();
-  await expect(page.locator('.hero')).toBeHidden();
+  // The hero's h1 stays for screen readers (visually hidden); its nav, lede and play link are gone.
+  for (const part of ['.hero-nav', '.hero-lede', '.hero-play']) await expect(page.locator(part)).toBeHidden();
+  await expect(page.getByRole('heading', { level: 1, name: 'GAPTCHA' })).toBeAttached();
   await expect(page.locator('#win-button')).toBeHidden();
   await expect(page.locator('#demo-map path.demo-scan').first()).toBeAttached();
   await expect.poll(() => page.evaluate(() => window.__statuses), { timeout: 10000 })
@@ -269,7 +271,7 @@ test('the embedded demo has no axe violations', async ({ page }) => {
   await page.goto('/?embed');
   await expect(page.locator('#demo-map .leaflet-container, #demo-map.leaflet-container')).toBeAttached();
   const results = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa', 'best-practice'])
     .exclude('.leaflet-container')
     .analyze();
   expect(results.violations).toEqual([]);

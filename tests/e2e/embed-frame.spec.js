@@ -21,7 +21,8 @@ test('framed by another site, the page switches to the demo on its own', async (
   await page.goto('http://127.0.0.1:4791/harness');
   const frame = page.frameLocator('iframe');
   await expect(frame.locator('#demo')).toBeVisible();
-  await expect(frame.locator('.hero')).toBeHidden();
+  for (const part of ['.hero-nav', '.hero-lede', '.hero-play']) await expect(frame.locator(part)).toBeHidden();
+  await expect(frame.getByRole('heading', { level: 1, name: 'GAPTCHA' })).toBeAttached();
   await expect(frame.locator('#demo-map path.demo-scan').first()).toBeAttached();
   const child = page.frames().find((f) => f.url().startsWith('http://localhost:4791/'));
   expect(await child.evaluate(() => window.__privacyCalls)).toEqual([]);
